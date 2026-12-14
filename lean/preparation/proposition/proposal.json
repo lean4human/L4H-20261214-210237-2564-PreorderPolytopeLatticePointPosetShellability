@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every preorder $\\tau$ on a nonempty finite set $E$",
+      "id": "finite-preorder",
+      "lean_fragment": "∀ (E : Type u) [Fintype E] [Preorder E] [Nonempty E],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is one coordinate per element of $E$, including elements equivalent in $\\tau$.",
+      "id": "lattice-point-coordinates",
+      "lean_fragment": "let Vertex := Subtype (fun a : E → ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An order ideal $I\\subseteq E$ is downward closed for $\\tau$. The lattice points of the preorder polytope form the poset\n$$\nP_\\tau=\\left\\{a\\in\\mathbb Z_{\\ge 0}^{E}:\\;\\sum_{e\\in I}a_e\\le |I|\n\\quad\\text{for every order ideal } I\\right\\},",
+      "id": "ideal-inequalities",
+      "lean_fragment": "∀ I : Finset E, (∀ ⦃x y : E⦄, x ≤ y → y ∈ I → x ∈ I) →\n        ∑ x ∈ I, a x ≤ I.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a\\le b\\ \\Longleftrightarrow\\ a_e\\le b_e\\ \\text{for every }e\\in E.",
+      "id": "coordinatewise-order",
+      "lean_fragment": "(fun a b : Vertex => a.val ≤ b.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The facets are the maximal chains in the full poset.",
+      "id": "full-order-complex-facets",
+      "lean_fragment": "let Facet := {F : Finset Vertex //\n      IsMaxChain (fun a b : Vertex => a.val ≤ b.val) (F : Set Vertex)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each facet has $|E|+1$ vertices, so the order complex is pure.",
+      "id": "finite-nonempty-pure-facets",
+      "lean_fragment": "Finite Facet ∧\n    Nonempty Facet ∧\n    (∀ F : Facet, F.val.card = Fintype.card E + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do its facets admit a strict total order $\\prec$",
+      "id": "strict-facet-order",
+      "lean_fragment": "∃ earlier : Facet → Facet → Prop,\n      IsStrictTotalOrder Facet earlier ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that whenever $F\\prec G$, there are a facet $H\\prec G$ and a vertex $z\\in G\\setminus F$ with\n$$\nH\\cap G=G\\setminus\\{z\\}?",
+      "id": "earlier-ridge",
+      "lean_fragment": "∀ ⦃F G : Facet⦄, earlier F G →\n        ∃ H : Facet, earlier H G ∧\n          ∃ z ∈ G.val, z ∉ F.val ∧ H.val ∩ G.val = G.val.erase z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-020657d8ee0eccc5c59326551fdf0dfd42d771fc",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives a shelling of the full order complex on all lattice points for each nonempty finite preorder. It encodes maximal chains as words of unit coordinate steps, orders the words by endpoint and then by their letters, and obtains the required ridge by swapping adjacent letters or replacing the last letter.",
+      "credit": "Christos A. Athanasiadis and Frédéric Chapoton posed the shellability question and proved the case with a greatest equivalence class. The Trureturing contributors supplied the general Lean theorem, and the accompanying Lean4Human solution connects that theorem to the registered formulation.",
+      "motivation": "Preorders give lattice polytopes whose lattice points form posets ordered coordinatewise. Athanasiadis and Chapoton ask whether their order complexes are shellable for every preorder after establishing shellability in the case of a greatest equivalence class.",
+      "statement": "Is the lattice-point poset $P_\\tau$ shellable for every preorder $\\tau$ on a nonempty finite set $E$?\n\nMore explicitly, let $\\Delta(P_\\tau)$ be the order complex whose faces are the chains of $P_\\tau$, including the empty chain. Do its facets admit a strict total order $\\prec$ such that whenever $F\\prec G$, there are a facet $H\\prec G$ and a vertex $z\\in G\\setminus F$ with\n$$\nH\\cap G=G\\setminus\\{z\\}?\n$$",
+      "title": "Shellability of the lattice-point posets of preorder polytopes"
+    },
+    "zh": {
+      "contribution": "形式化为每个非空有限预序的全部格点构成的序复形给出壳序。它把极大链编码为逐坐标加一的词，先比较端点，再比较字母，通过交换相邻字母或替换末字母得到所需的脊。",
+      "credit": "Christos A. Athanasiadis 和 Frédéric Chapoton 提出可壳性问题并证明有最大等价类的情形。Trureturing 贡献者给出一般情形的 Lean 定理，随附的 Lean4Human 解答将该定理应用于登记的命题。",
+      "motivation": "预序给出格多面体，其格点按逐坐标次序组成偏序集。Athanasiadis 和 Chapoton 在证明具有最大等价类时的可壳性后，询问任意预序的格点序复形是否都可壳。",
+      "statement": "对非空有限集 $E$ 上的每个预序 $\\tau$，格点偏序集 $P_\\tau$ 都是可壳的吗？\n\n具体地，设 $\\Delta(P_\\tau)$ 为 $P_\\tau$ 的序复形，其面是 $P_\\tau$ 的所有链，包括空链。该复形的极大面能否排成一个严格全序 $\\prec$，使得任意 $F\\prec G$ 都存在极大面 $H\\prec G$ 和顶点 $z\\in G\\setminus F$，满足\n$$\nH\\cap G=G\\setminus\\{z\\}?\n$$",
+      "title": "预序多面体的格点偏序集的可壳性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-210237-2564-PreorderPolytopeLatticePointPosetShellability",
+  "review_scope": {
+    "boundary_cases": "空理想和全基集都是理想，分别给出恒真的零界与总和上界。单元素基集给出唯一二顶点极大面。互相等价的不同元素各有坐标。壳序首面没有成对见证的前提，其他各面含零点并保留零点。",
+    "correspondence": {
+      "conclusion": "完整格点序复形的极大面有限且非空，每个有 |E|+1 个顶点。存在一个极大面严格全序，对每对 F 在 G 之前，可找同样先于 G 的 H，其与 G 恰交于删掉某个不在 F 中的 G 顶点所得的脊。",
+      "correspondence": "Target 第 9 至 14 行表示非空有限预序、单倍格点和完整格点偏序集的极大链。第 15 至 17 行陈述由理想界推出的有限性、非空性及纯性，第 18 至 22 行给出纯壳性的成对判据。固定 Solution.lean 以 Point 1 改写格点定义，以保持顶点集的对应把固定上游 result 的合取、次序和脊见证传递到冻结命题。 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L520",
+      "definitions": "公式 (2) 按每个向下闭合理想给出坐标和约束，第 2.2 节定义预序与理想，第 3.3 节明确定义格点的乘积偏序。序复形的所有面是链，极大面是全 Pτ 的极大链。 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=9 https://arxiv.org/pdf/2605.26916v1#page=11 https://arxiv.org/pdf/2605.26916v1#page=13",
+      "hypotheses": "对任意非空有限 E 及其任一自反且传递的关系。理想在 E 中向下闭合，每个元素各有一个非负整数坐标。E 可以含互相等价的不同元素，也可以有多个极大等价类。",
+      "reviewer": "site-review-KnPy4m5qOkdwvRxjIYyyhvXCHFRLeJNSgaT10mFzQZ4",
+      "scope": "冻结范围是 Question 4.6 的可壳性首问。下一句另问 Cohen–Macaulay 性。Björner 的纯壳性蕴含 Cohen–Macaulay 性可作为数学推论，固定 Lean 声明的结论止于壳序。论文 Proposition 4.5 的正文以有最小预序顶点的 τ 表述 h 星多项式公式，其证明及第 13 页后续段落给出有最大预序顶点时 Pτ 的壳性。 https://arxiv.org/pdf/2605.26916v1#page=12 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L24-L36 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+      "source_statement": "Christos A. Athanasiadis 与 Frédéric Chapoton 的《Polytopes and posets associated to preorders》arXiv:2605.26916v1 第 4.3 节 Question 4.6 的第一句询问每个预序的 Pτ 是否可壳。印刷页与 PDF 页均为 13。第 2.1 和 2.2 节给出非空有限基集的约定。 https://arxiv.org/pdf/2605.26916v1#page=1 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=13"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的 Finset、函数逐点次序、IsMaxChain 与 IsStrictTotalOrder。固定桥接证明依赖 MatrixEhrhartZeta.Point 1、isMaxChain_iff_exists_word、wordFacetEquiv 和 PreorderShelling.result。上游证明用紧理想、单位步词、端点交换与字典序。 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L163-L219 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L520",
+    "domains": "E 取任意非空有限类型，带一个预序。格点取函数 E → ℕ 中满足全部理想界者。偏序是函数的逐点次序。极大面为整个格点偏序集的包含极大链。",
+    "nonvacuity": "每个基集的零向量及全一向量都可行。沿任意坐标枚举加一可构造一个极大面。两元素等号预序没有最大等价类且有两个极大面，因此检验了论文特殊情形之外的量词与非空的成对条件。",
+    "preparer": "site-publication-020657d8ee0eccc5c59326551fdf0dfd42d771fc",
+    "reviewer": "site-review-KnPy4m5qOkdwvRxjIYyyhvXCHFRLeJNSgaT10mFzQZ4",
+    "source_sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131",
+    "target_digest": "17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christos A. Athanasiadis",
+      "Frédéric Chapoton"
+    ],
+    "locator": "Printed page thirteen, subsection Four dot Three, Question Four dot Six, first sentence.",
+    "path": "README.md",
+    "prior_credit": "Athanasiadis and Chapoton prove the case with a greatest equivalence class in the proof of Proposition Four dot Five. Trureturing gives a formal proof for every finite preorder by ordering the maximal chains.",
+    "revision": "020657d8ee0eccc5c59326551fdf0dfd42d771fc",
+    "sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131"
+  },
+  "source_digest": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131",
+  "sources": {
+    "README.md": {
+      "sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (E : Type u) [Fintype E] [Preorder E] [Nonempty E],\n    let Vertex := Subtype (fun a : E → ℕ =>\n      ∀ I : Finset E, (∀ ⦃x y : E⦄, x ≤ y → y ∈ I → x ∈ I) →\n        ∑ x ∈ I, a x ≤ I.card)\n    let Facet := {F : Finset Vertex //\n      IsMaxChain (fun a b : Vertex => a.val ≤ b.val) (F : Set Vertex)}\n    Finite Facet ∧\n    Nonempty Facet ∧\n    (∀ F : Facet, F.val.card = Fintype.card E + 1) ∧\n    ∃ earlier : Facet → Facet → Prop,\n      IsStrictTotalOrder Facet earlier ∧\n      ∀ ⦃F G : Facet⦄, earlier F G →\n        ∃ H : Facet, earlier H G ∧\n          ∃ z ∈ G.val, z ∉ F.val ∧ H.val ∩ G.val = G.val.erase z\n",
+    "state": "preparing",
+    "target_digest": "17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94"
+  },
+  "target_id": "proposition"
+}

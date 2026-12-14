@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单元素基集属于题域。空基集由 Nonempty 排除，固定上游的全有限版本仍覆盖它，此时唯一格点是零函数。",
+      "clause": "finite-preorder",
+      "conclusion": "每个输入各自得到一套极大面与一个壳序。壳序可随基集与预序变化。证明固定的坐标枚举可以由 Fintype.equivFin 选出。",
+      "definitions": "Preorder 的次序关系自反且传递。若 x ≤ y 且 y ≤ x，两元素属于论文所说的同一预序顶点，仍可在 E 中彼此不同。",
+      "dependencies": "Fintype、Preorder、Nonempty 表达论文的输入。Solution.lean 第 11 行引入相应数据，第 55 行用前两项类型类实例应用固定上游结果。",
+      "hypotheses": "唯一的输入限制是有限、非空和预序公理。最大等价类、反对称性或可比性都只出现在更特殊的例子或此前的论文结果里。",
+      "nonvacuity": "两元素的等号预序没有最大等价类。两元素的全关系预序具有不同而等价的元素。这两种关系都满足冻结量词。",
+      "quantifiers": "对任意类型 E、任意有限性数据和任意预序结构，在 E 有元素时要求以下结论。Fintype 实例把 E 的全部元素纳入有限集合，Nonempty 实例给出存在某个元素。每种有限基集和预序都可作此量化的实例。",
+      "scope_and_credit": "逐字证据在 README 第 5 行、Target 第 9 行。两位论文作者在第 2.2 节规定非空有限预序，并在第 4.6 问把首问量化到每个预序。 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L489",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若两个不同元素互相等价，理想会同时包含二者或同时遗漏二者，坐标仍可有不同取值。单元素时自然数坐标受全基集界约束为 0 或 1。",
+      "clause": "lattice-point-coordinates",
+      "conclusion": "用逐坐标嵌入及其在非负整数格点上的逆，满足理想界的函数恰对应 Qτ 的格点。固定 Solution.lean 第 12 至 26 行把谓词与 MatrixEhrhartZeta.Point 1 作双向改写，保留同一坐标函数。",
+      "definitions": "由非负整数向量在实坐标空间中的标准嵌入，E → ℕ 与非负整数格点一一对应。预序等价只约束理想中能否分开纳入两个坐标。",
+      "dependencies": "自然数、函数类型、子类型与论文的标准格点解释。Point 1 的界中乘以 1，经 one_mul 和 mul_one 简化后得到原右端。",
+      "hypotheses": "论文在实向量空间中给每个基集元素设置一个标准基向量。取格点时每个坐标既是整数又非负。",
+      "nonvacuity": "在两个互相等价的元素上仅有空理想和 E，点 (2,0)、(1,1) 和 (0,2) 都可行且彼此不同。",
+      "quantifiers": "每个候选点是一整个函数 a，给每个 e ∈ E 指定一个自然数。Subtype 的条件同时约束该函数的所有理想和。",
+      "scope_and_credit": "逐字证据在 README 第 24 行、Target 第 10 行。每个元素各有坐标来自论文公式 (2) 和第 2.1 节。 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "I 为空给出 0 ≤ 0。I = E 给出总坐标和至多 |E|，所以每个坐标至多 |E|。在两元素链 1 < 2 中，{1} 是理想并约束 a₁ ≤ 1，{2} 不满足向下闭合。",
+      "clause": "ideal-inequalities",
+      "conclusion": "对每个理想施加非严格界 a(I) ≤ |I|，因此包含界上点与内部可行点。所有非理想子集的前提为假。结合自然数坐标，恰得到公式 (2) 定义的未缩放格点。",
+      "definitions": "E 有限，因此 Finset 不重复地表示每个子集，I.card 就是理想的基数。求和恰遍历 I 中的基集元素，每个元素贡献其原坐标。",
+      "dependencies": "有限集求和、自然数基数和非严格比较。Solution.lean 第 12 至 26 行逐方向转写理想前提及单倍 Point 界。",
+      "hypotheses": "取满足向下闭合蕴含式的 I。这与论文第 2.2 节的理想定义等价。空理想和全基集也满足。",
+      "nonvacuity": "零向量和全一向量均满足全部理想界。两元素链上的 (0,2) 可行，而 (2,0) 虽满足全基集界，却在理想 {1} 上失败。",
+      "quantifiers": "对每一候选向量，逐个量化 E 的所有有限子集 I。对每个 I 再量化任意 x、y，以 y ∈ I 且 x ≤ y 蕴含 x ∈ I 表达向下闭合。",
+      "scope_and_credit": "逐字证据在 README 第 18 至 21 行、Target 第 11 至 12 行。论文第 2 页的公式 (2) 给出不等式，第 4 页定义理想。 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等向量满足两个方向的比较。可行的不同等总和向量必不可比。",
+      "clause": "coordinatewise-order",
+      "conclusion": "Lean 的链关系与论文第 3.3 节的 N^E 子偏序一致。若 a ≤ b 且两点不同，则至少一个坐标严格增加，总和严格增加。",
+      "definitions": "函数值上的 ≤ 是自然数的次序，函数类型上的 ≤ 为逐点次序。由自然数的反对称性和函数外延性，格点上得到偏序。",
+      "dependencies": "Lean 函数类型的逐点次序与 Subtype.val。Solution.lean 重写格点谓词后在同样的次序关系上识别两种极大面表示。",
+      "hypotheses": "正在比较的向量都已属于同一个格点子类型。基集预序只用于理想约束。",
+      "nonvacuity": "两元素的等号预序上，(0,0) ≤ (1,0) ≤ (1,1)，而 (1,0) 与 (0,1) 不可比。",
+      "quantifiers": "对任意两个可行格点 a、b，其底层函数的比较等价于对每个 e ∈ E 比较 a(e) 和 b(e)。",
+      "scope_and_credit": "逐字证据在 README 第 22 行、Target 第 14 行。论文第 2 页沿引言的做法引入 Pτ，第 9 页第 3.3 节明确写出逐坐标次序。 https://arxiv.org/pdf/2605.26916v1#page=1 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空链是面，由于至少有零点而可真扩张。单元素基集的极大面是含零点与单位向量的二元链。",
+      "clause": "full-order-complex-facets",
+      "conclusion": "每个面都包含于某条极大链，所以完整复形由所编码的极大面决定。Lean 直接表达完整格点偏序集，零点属于每条极大链。截去零点会得到其锥底，附回共同锥顶保持壳序的交面判据。",
+      "definitions": "序复形的面为所有链，含空链。极大面按集合包含定义。有限格点集的每条链都由一个 Finset 表示，IsMaxChain 对其对应的 Set 表达链与极大性。",
+      "dependencies": "IsMaxChain、Finset 到 Set 的强制转换与 isMaxChain_iff_exists_word。Solution.lean 第 28 至 52 行在极大链与上游极大面之间建立保持底层集合的对应。",
+      "hypotheses": "格点全集有限，因为每个坐标都在 0 到 |E| 之间，且 E 有限。格点全集含零向量。",
+      "nonvacuity": "任取 E 的枚举，从零开始，每次将一个尚未加过的坐标加一，得到一直到全一向量的可行链。每步是覆盖，端点总和为 |E|，所以该链极大。",
+      "quantifiers": "任一有限格点集合 F 只要在整个格点偏序集中是包含极大的链，就是一个极大面。后续量化覆盖这些 F 的全体。",
+      "scope_and_credit": "逐字证据在 README 第 24 行、Target 第 13 至 14 行。论文第 11 页用单位步词描述对偶预序格点偏序的极大链，第 13 页用其序复形讨论壳性。上游把同一对象表示为 orderComplex。 https://arxiv.org/pdf/2605.26916v1#page=11 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L500",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时唯一极大面有两个顶点。总和达到 n 的不同格点可以同时是链端点。空基集在上游版本只有一个零点极大面，冻结域的 n 至少为一。",
+      "clause": "finite-nonempty-pure-facets",
+      "conclusion": "秩小于 n 时，全部紧理想的并仍紧且为真子集。把该并之外的某个坐标加一时，任何受影响的理想原本都有至少一单位的整数松弛，所以扩张可行。秩为 n 的点已经极大。若 a < b，可沿某个增加的坐标在 a 和 b 间走一步，且该点因逐坐标不超过 b 而可行。这说明覆盖恰是单坐标单位步。零点属于每条极大链，故每条从秩零到秩 n 的极大链恰有 n+1 个顶点。格点有限推出极大面有限，链可以从零点起延伸，故极大面非空。这三项是格点结构的事实，合取进 Target 后与原壳性问题等价。",
+      "definitions": "a 的秩定义为坐标总和。称有 a(I)=|I| 的理想为紧理想。纯性指每个极大面具有相同的顶点数。",
+      "dependencies": "对理想的容斥、自然数的整数松弛、有限格点的幂集、极大链的单位步表示。固定 result 用 vertexFintype、Flag.exists_mem 和 card_facet 证明三个合取项。",
+      "hypotheses": "可行点集合向下闭合。E 本身是理想，给出秩上界 n=|E|。对任意两紧理想 J、K，理想和与基数的容斥恒等式使 J∪K 和 J∩K 的非负松弛量之和为零，两者因而也紧。",
+      "nonvacuity": "两元素的等号预序给出两个三顶点极大面，分别经过两个不同的单位向量。",
+      "quantifiers": "对每个输入要求极大面类型有限、非空，且对其每个极大面 F，F 的顶点数都等于 |E|+1。",
+      "scope_and_credit": "逐字证据在 README 第 24 行、Target 第 15 至 17 行。论文第 3.3 节给出坐标和秩，第 11 页的 Theorem 1.5 证明使用秩 n 的极大链词。固定 Trureturing 定理证明有限、非空和基数。 https://arxiv.org/pdf/2605.26916v1#page=9 https://arxiv.org/pdf/2605.26916v1#page=11 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L473-L500 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/athanasiadis-chapoton-2026-question-4-6-shellability.md",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一端点可有多个极大面，由字母键排序。只有一个极大面时，空关系满足严格全序。",
+      "clause": "strict-facet-order",
+      "conclusion": "固定 E 的坐标枚举后，按端点向量的逆字典序排列各块。同一端点的词按固定字母键作字典序比较，键先区分能把一单位转给别的坐标从而到达更早端点的供体，再用枚举索引打破平局，供体排在后面。不同端点由端点键比较，同块中每个字母有不同的键，故得到词的严格全序并经极大面双射传递。",
+      "definitions": "严格全序具有反自反性、传递性和三歧性。极大面有限，所以给出关系等价于列出包含全部极大面的壳序候选。",
+      "dependencies": "Fintype.equivFin、函数与列表字典序、wordFacetEquiv 及 earlierWord_strictTotal。Solution.lean 经保持底层集合的映射把上游的反自反性、传递性和三歧性带回冻结目标。",
+      "hypotheses": "每个极大链由长度 n 的单位步词表示，每个前缀的坐标计数给出一个链顶点。各顶点的秩确定前缀长度，相邻前缀的差恢复每个字母，因此词与极大链一一对应。",
+      "nonvacuity": "两元素的等号预序的两条极大链同终点，两个单位步词在第一个字母即有区别，严格全序比较其中任意不同的一对。",
+      "quantifiers": "每个预序只要求存在一个 Facet 上的二元关系 earlier，此同一关系支配该预序中全部 F、G、H 的比较。",
+      "scope_and_credit": "逐字证据在 README 第 7 行、Target 第 18 至 19 行。严格全序是一般可壳性首问的展开，端点与供体字母的构造由 Trureturing 证明。 https://arxiv.org/pdf/2605.26916v1#page=12 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L163-L189 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L387-L464 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L486-L508",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首个极大面没有先行 F。单元素基集只有一个极大面，成对条件为空。不同端点块可以删去链的最后一个顶点。零点为所有极大面的共同顶点，始终保留。",
+      "clause": "earlier-ridge",
+      "conclusion": "在 G 与此前所有极大面生成的复形相交时，每个面都包含于某个 F∩G。条件给出实际出现的脊 H∩G 包含 F∩G，所以交复形由脊生成且纯为余维一。反过来，若该交复形纯为余维一，则任意 F∩G 扩张到其中一个极大面 R，R = G\\{z}，并包含于某个此前 H 的顶点集。由于 H∩G 是真子面且含 R，只能等于 R。由 F∩G ⊆ R 得 z ∉ F。这给出与纯壳性定义的两个方向。\n\n固定证明在同一端点块内取两个词首次分歧后前缀计数再度相合的最早秩。该段两词字母多重集相同，且先行词的首个不同字母更小。后行词在该段较大的首字母之后必出现那个较小字母，故段内有相邻下降。交换下降的两个字母，所得词更早，总坐标计数保持，且只改变首个交换步后的顶点。被删的顶点在首次分歧到首次重合之间，因此不在 F。\n\n若端点 b 在 a 之前，取首个差异坐标 x，有 b(x)>a(x)。令 J 为包含 x 的所有 a 紧理想的交。E 是紧理想，且紧理想对交封闭，故 J 存在且紧。因 b(J)≤a(J)，J 内有 y 满足 b(y)<a(y)，其索引在 x 之后。转移 a 的一单位从 y 到 x 时，包含 x 且遗漏 y 的理想必非紧，因此转移合法并达到更早端点。最后一个共同顶点处，y 的前缀计数至多 b(y)，因此 G 在此之后仍有供体字母。若末字母是供体，替换末字母即可得到更早端点，只改变最后的顶点。若末字母不是供体，则该共同顶点之后有供体紧邻非供体，交换二者得到同块中的更早词，只改变一个顶点。两种改变都发生在最后一个共同顶点以后，因此略去的顶点不在 F。",
+      "definitions": "Finset 交集是顶点集合的交集。在 z ∈ G 时，erase z 恰删除一个顶点，留下有 n 个顶点、维数 n−1 的脊。所有极大面有 n+1 个顶点，维数为 n。",
+      "dependencies": "固定证明用交换引理、前缀计数、facet_inter_eq_erase、earlier_ridge 和 wordFacetEquiv 传递见证。Solution.lean 第 69 至 75 行经保持顶点集的前后映射转写交集及删除等式。",
+      "hypotheses": "在给定的全序中考察一个有前驱的极大面 G。不同极大面的交集均为 G 的真子面。因 z ∉ F，有 F∩G ⊆ G\\{z}。",
+      "nonvacuity": "在两元素等号预序上，令 F 经过 (1,0)，G 经过 (0,1)，且 F 先于 G。取 H=F、z=(0,1)，共同顶点正是 (0,0) 与 (1,1)，等于 G 删去 z。",
+      "quantifiers": "对每对极大面 F、G，若 F 在 G 之前，则存在一个 H 也在 G 之前，以及一个随该对选择的 z。H 可以等于 F。z 属于 G 而不属于 F。",
+      "scope_and_credit": "逐字证据在 README 第 7 至 9 行、Target 第 20 至 22 行。Athanasiadis 与 Chapoton 提出一般可壳性问题并给出有最大等价类的情形。Trureturing 的定理给出上述全域壳序见证。 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L191-L385 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L509-L520",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f593cda631468260b6ece210a9644f676ad1f29594db866bc70c1ae6014497b9",
+  "repository": "lean4human/L4H-20261214-210237-2564-PreorderPolytopeLatticePointPosetShellability",
+  "reviewer_operation": "site-review-KnPy4m5qOkdwvRxjIYyyhvXCHFRLeJNSgaT10mFzQZ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-210237-2564-PreorderPolytopeLatticePointPosetShellability 对应登记对象 6b20596dd199317049a02564，冻结修订 1。review-context.json 与 HTTP 200 的 review-envelope.json 正文相等，管理状态为 awaiting_review，源提交为 020657d8ee0eccc5c59326551fdf0dfd42d771fc。冻结 README 第 1、5 至 10、14、18 至 24 行分别与登记及其英文版的标题、陈述、来源及假设逐字一致。登记 leanStatement 解码后与冻结 Target.lean 和来源目录中的 Target.lean 逐字节相等，含末尾换行。重算 Target SHA-256 为 17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94。来源目录的登记请求同样给出这份陈述、假设、Target 与全部引用，两种语言的翻译正文逐字段相等，管理登记另补两种语言的学科标签。\n\n对 arXiv:2605.26916v1 原 PDF 重算 SHA-256 为 604c107ce7dba343b9b72d7c5ff01e6519efd8bf19b7678df5e254dcd834b4e4。首页署名 Christos A. Athanasiadis 与 Frédéric Chapoton，arXiv 边栏日期为 2026 年 5 月 26 日，与登记的 open-as-of 相符。第 13 页印刷与 PDF 同页，首问原文为 “Is the poset Pτ shellable for every preorder τ ?” 下一句询问 Cohen–Macaulay 性。第 4 页第 2.1 至 2.2 节规定非空有限 E、预序和向下闭合理想。第 2 页公式 (2) 给出 Qτ 的非负性与全部理想界，同页沿用引言的格点顺序定义，第 9 页第 3.3 节逐坐标重述并给出坐标和的秩。第 11 页正文还把对偶预序的极大链表示为单位步词，对任意输入取其对偶即可读到原预序版本。第 12 至 13 页的 Proposition 4.5 及其证明后的段落给有最大等价类时的壳性。登记的来源引用和作者归功均有对应坐标。 https://arxiv.org/pdf/2605.26916v1#page=1 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=9 https://arxiv.org/pdf/2605.26916v1#page=11 https://arxiv.org/pdf/2605.26916v1#page=12 https://arxiv.org/pdf/2605.26916v1#page=13\n\n固定 Trureturing 提交 50f87a5ea580d2bba98f99482c9e322ec52522fe 的 dossier、Library、Lean、Blueprint 与 Golden 五份快照均与 identity.json 中记载的 SHA-256 和重新按 Git blob 头计算的标识相符。dossier 定位第 4.6 问首句，Library 给出书目、DOI、数学背景和两句原问题的边界，Blueprint 把 repository-derived 的一般定理标为 std3，Golden 的 result 条目列出 Classical.choice、Quot.sound 和 propext。固定 claim 在所有有限预序上断言完整极大面集的有限性、非空性、顶点数和壳序，result 证明该命题。冻结题域取其非空部分。随附 Solution.lean 固定到同一提交，用逐向证明的谓词外延等式识别 Point 1，利用 isMaxChain_iff_exists_word 与 wordFacetEquiv 把两种极大面类型对应起来。映射及其逆保持顶点集，因而保留基数、z 的成员关系和交集等于删除的等式。证明接口与论证采用静态核对，上游机器检查记录来自固定 Blueprint 和 Golden。Cohen–Macaulay 性采用 Björner 的定理作独立的文献推论。 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/athanasiadis-chapoton-2026-question-4-6-shellability.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Convexity/athanasiadischapoton2026preorders.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Golden/Frozen/state/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean.json https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L24-L36 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L520 https://doi.org/10.1090/S0002-9947-1980-0570784-2\n\n实际接收格式以指定 frozen-receipts-0384/remark3Item2/remark3Item2 中的 request.json、response.json、after.json 和 disclosure.json 核对。三份回执均为 HTTP 200，响应的请求标识与披露记录标识相同，后续状态为 submitted 且修订从 1 前进到 2，披露 outcome 为 accepted。去掉调用层的 agentDisclosure 后，将请求按键排序并紧凑序列化为 UTF-8，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与实际回执的 requestDigest 一致。本证据使用该摘要对应的字段与类型，包含修订坐标、review_scope、仅含三项纯文字的双语 reading、逐字 clauses，以及 supported 和 matches 的审计枚举值。",
+  "source_digest": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131",
+  "target_id": "proposition"
+}
