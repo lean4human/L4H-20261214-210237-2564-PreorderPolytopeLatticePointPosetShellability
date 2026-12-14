@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-210237-2564-PreorderPolytopeLatticePointPosetShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94",
+      "source": {
+        "revision": "020657d8ee0eccc5c59326551fdf0dfd42d771fc",
+        "path": "README.md",
+        "sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131",
+        "authors": [
+          "Christos A. Athanasiadis",
+          "Frédéric Chapoton"
+        ],
+        "locator": "Printed page thirteen, subsection Four dot Three, Question Four dot Six, first sentence.",
+        "prior_credit": "Athanasiadis and Chapoton prove the case with a greatest equivalence class in the proof of Proposition Four dot Five. Trureturing gives a formal proof for every finite preorder by ordering the maximal chains."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the lattice-point poset $P_\\tau$ shellable for every preorder $\\tau$ on a nonempty finite set $E$?\n\nMore explicitly, let $\\Delta(P_\\tau)$ be the order complex whose faces are the chains of $P_\\tau$, including the empty chain. Do its facets admit a strict total order $\\prec$ such that whenever $F\\prec G$, there are a facet $H\\prec G$ and a vertex $z\\in G\\setminus F$ with\n$$\nH\\cap G=G\\setminus\\{z\\}?\n$$",
+          "title": "Shellability of the lattice-point posets of preorder polytopes",
+          "value": "A shelling orders the maximal chains so that each new facet attaches along a pure union of ridges. This gives a uniform description of the order complexes of preorder lattice-point posets and implies their Cohen–Macaulayness."
+        },
+        "zh": {
+          "statement": "对非空有限集 $E$ 上的每个预序 $\\tau$，格点偏序集 $P_\\tau$ 都是可壳的吗？\n\n具体地，设 $\\Delta(P_\\tau)$ 为 $P_\\tau$ 的序复形，其面是 $P_\\tau$ 的所有链，包括空链。该复形的极大面能否排成一个严格全序 $\\prec$，使得任意 $F\\prec G$ 都存在极大面 $H\\prec G$ 和顶点 $z\\in G\\setminus F$，满足\n$$\nH\\cap G=G\\setminus\\{z\\}?\n$$",
+          "title": "预序多面体的格点偏序集的可壳性",
+          "value": "壳序排列所有极大链，使每个新极大面沿同余维的一族面与此前的部分相交。它统一描述了预序格点偏序集的序复形，并推出这些序复形的 Cohen–Macaulay 性。"
+        }
+      }
+    }
+  }
 }
