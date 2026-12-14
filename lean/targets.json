@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94",
-      "source": {
-        "revision": "020657d8ee0eccc5c59326551fdf0dfd42d771fc",
-        "path": "README.md",
-        "sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131",
-        "authors": [
-          "Christos A. Athanasiadis",
-          "Frédéric Chapoton"
-        ],
-        "locator": "Printed page thirteen, subsection Four dot Three, Question Four dot Six, first sentence.",
-        "prior_credit": "Athanasiadis and Chapoton prove the case with a greatest equivalence class in the proof of Proposition Four dot Five. Trureturing gives a formal proof for every finite preorder by ordering the maximal chains."
-      },
       "reading": {
         "en": {
           "statement": "Is the lattice-point poset $P_\\tau$ shellable for every preorder $\\tau$ on a nonempty finite set $E$?\n\nMore explicitly, let $\\Delta(P_\\tau)$ be the order complex whose faces are the chains of $P_\\tau$, including the empty chain. Do its facets admit a strict total order $\\prec$ such that whenever $F\\prec G$, there are a facet $H\\prec G$ and a vertex $z\\in G\\setminus F$ with\n$$\nH\\cap G=G\\setminus\\{z\\}?\n$$",
@@ -36,7 +23,44 @@
           "title": "预序多面体的格点偏序集的可壳性",
           "value": "壳序排列所有极大链，使每个新极大面沿同余维的一族面与此前的部分相交。它统一描述了预序格点偏序集的序复形，并推出这些序复形的 Cohen–Macaulay 性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空理想和全基集都是理想，分别给出恒真的零界与总和上界。单元素基集给出唯一二顶点极大面。互相等价的不同元素各有坐标。壳序首面没有成对见证的前提，其他各面含零点并保留零点。",
+        "correspondence": {
+          "conclusion": "完整格点序复形的极大面有限且非空，每个有 |E|+1 个顶点。存在一个极大面严格全序，对每对 F 在 G 之前，可找同样先于 G 的 H，其与 G 恰交于删掉某个不在 F 中的 G 顶点所得的脊。",
+          "correspondence": "Target 第 9 至 14 行表示非空有限预序、单倍格点和完整格点偏序集的极大链。第 15 至 17 行陈述由理想界推出的有限性、非空性及纯性，第 18 至 22 行给出纯壳性的成对判据。固定 Solution.lean 以 Point 1 改写格点定义，以保持顶点集的对应把固定上游 result 的合取、次序和脊见证传递到冻结命题。 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L520",
+          "definitions": "公式 (2) 按每个向下闭合理想给出坐标和约束，第 2.2 节定义预序与理想，第 3.3 节明确定义格点的乘积偏序。序复形的所有面是链，极大面是全 Pτ 的极大链。 https://arxiv.org/pdf/2605.26916v1#page=2 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=9 https://arxiv.org/pdf/2605.26916v1#page=11 https://arxiv.org/pdf/2605.26916v1#page=13",
+          "hypotheses": "对任意非空有限 E 及其任一自反且传递的关系。理想在 E 中向下闭合，每个元素各有一个非负整数坐标。E 可以含互相等价的不同元素，也可以有多个极大等价类。",
+          "reviewer": "site-review-KnPy4m5qOkdwvRxjIYyyhvXCHFRLeJNSgaT10mFzQZ4",
+          "scope": "冻结范围是 Question 4.6 的可壳性首问。下一句另问 Cohen–Macaulay 性。Björner 的纯壳性蕴含 Cohen–Macaulay 性可作为数学推论，固定 Lean 声明的结论止于壳序。论文 Proposition 4.5 的正文以有最小预序顶点的 τ 表述 h 星多项式公式，其证明及第 13 页后续段落给出有最大预序顶点时 Pτ 的壳性。 https://arxiv.org/pdf/2605.26916v1#page=12 https://arxiv.org/pdf/2605.26916v1#page=13 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L24-L36 https://doi.org/10.1090/S0002-9947-1980-0570784-2",
+          "source_statement": "Christos A. Athanasiadis 与 Frédéric Chapoton 的《Polytopes and posets associated to preorders》arXiv:2605.26916v1 第 4.3 节 Question 4.6 的第一句询问每个预序的 Pτ 是否可壳。印刷页与 PDF 页均为 13。第 2.1 和 2.2 节给出非空有限基集的约定。 https://arxiv.org/pdf/2605.26916v1#page=1 https://arxiv.org/pdf/2605.26916v1#page=4 https://arxiv.org/pdf/2605.26916v1#page=13"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的 Finset、函数逐点次序、IsMaxChain 与 IsStrictTotalOrder。固定桥接证明依赖 MatrixEhrhartZeta.Point 1、isMaxChain_iff_exists_word、wordFacetEquiv 和 PreorderShelling.result。上游证明用紧理想、单位步词、端点交换与字典序。 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L163-L219 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/Poset/PreorderPolytope/PreorderShelling.lean#L470-L520",
+        "domains": "E 取任意非空有限类型，带一个预序。格点取函数 E → ℕ 中满足全部理想界者。偏序是函数的逐点次序。极大面为整个格点偏序集的包含极大链。",
+        "evidence": {
+          "audit_sha256": "7d568867ada47dd2b9d4ad7a591af31af58ecc0a428ae41fd8de0177484578e1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f593cda631468260b6ece210a9644f676ad1f29594db866bc70c1ae6014497b9"
+        },
+        "nonvacuity": "每个基集的零向量及全一向量都可行。沿任意坐标枚举加一可构造一个极大面。两元素等号预序没有最大等价类且有两个极大面，因此检验了论文特殊情形之外的量词与非空的成对条件。",
+        "preparer": "site-publication-020657d8ee0eccc5c59326551fdf0dfd42d771fc",
+        "reviewer": "site-review-KnPy4m5qOkdwvRxjIYyyhvXCHFRLeJNSgaT10mFzQZ4",
+        "source_sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131",
+        "target_digest": "17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94"
+      },
+      "source": {
+        "authors": [
+          "Christos A. Athanasiadis",
+          "Frédéric Chapoton"
+        ],
+        "locator": "Printed page thirteen, subsection Four dot Three, Question Four dot Six, first sentence.",
+        "path": "README.md",
+        "prior_credit": "Athanasiadis and Chapoton prove the case with a greatest equivalence class in the proof of Proposition Four dot Five. Trureturing gives a formal proof for every finite preorder by ordering the maximal chains.",
+        "revision": "020657d8ee0eccc5c59326551fdf0dfd42d771fc",
+        "sha256": "b57d452312c34a4d817556cbd814cfad74ef38c87a90859f0e20512804db2131"
+      },
+      "state": "ready",
+      "target_digest": "17dda0619b4d8355ed4a19eb809f528432868ac39f102af5ef6a9242f3205a94"
     }
   }
 }
